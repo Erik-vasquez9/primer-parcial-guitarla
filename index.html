@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuitarLA - Primer Parcial</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="header">
+      <div class="contenedor header__barra">
+        <a class="header__logo" href="index.html" aria-label="GuitarLA">
+          <img src="img/logo.svg" alt="GuitarLA">
+        </a>
+
+        <button id="abrir-carrito" class="header__carrito" type="button" aria-label="Abrir carrito de compras">
+          <img src="img/carrito.png" alt="">
+          <span id="cantidad-carrito" class="header__cantidad">0</span>
+        </button>
+      </div>
+
+      <div class="contenedor header__contenido">
+        <h1>Modelo VAI</h1>
+        <p>Guitarras profesionales con el estilo y sonido que buscas.</p>
+        <p class="header__precio">$299</p>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section class="coleccion" aria-labelledby="titulo-coleccion">
+        <h2 id="titulo-coleccion">Nuestra Colección</h2>
+        <div id="catalogo" class="catalogo"></div>
+      </section>
+    </main>
+
+    <aside id="carrito-panel" class="carrito-panel" aria-label="Carrito de compras" aria-hidden="true">
+      <div class="carrito-panel__encabezado">
+        <h2>Carrito</h2>
+        <button id="cerrar-carrito" class="carrito-panel__cerrar" type="button" aria-label="Cerrar carrito">×</button>
+      </div>
+
+      <div id="lista-carrito" class="carrito-panel__lista"></div>
+
+      <div class="carrito-panel__total">
+        <span>Total a Pagar</span>
+        <strong id="total-carrito">$0</strong>
+      </div>
+    </aside>
+
+    <div id="carrito-fondo" class="carrito-fondo" hidden></div>
+
+    <footer class="footer">
+      <p>GuitarLA - Primer Parcial</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

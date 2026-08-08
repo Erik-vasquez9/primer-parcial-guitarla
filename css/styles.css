@@ -1,0 +1,359 @@
+:root {
+  --negro: #111111;
+  --blanco: #ffffff;
+  --gris: #f3f4f6;
+  --gris-texto: #4b5563;
+  --madera: #8f5a2a;
+  --dorado: #d9952f;
+  --dorado-oscuro: #b56f1d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--negro);
+  background-color: var(--blanco);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.contenedor {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.header {
+  min-height: 520px;
+  color: var(--blanco);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .86) 0%, rgba(0, 0, 0, .62) 44%, rgba(0, 0, 0, .08) 100%),
+    url("../img/header.jpg") center center / cover no-repeat;
+}
+
+.header__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0;
+}
+
+.header__logo img {
+  width: 220px;
+}
+
+.header__carrito {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.header__carrito img {
+  width: 34px;
+  filter: invert(1);
+}
+
+.header__cantidad {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background-color: var(--dorado);
+  color: var(--negro);
+}
+
+.header__contenido {
+  width: min(560px, calc(100% - 32px));
+  margin-top: 72px;
+}
+
+.header h1 {
+  margin: 0 0 16px;
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1;
+}
+
+.header p {
+  margin: 0 0 18px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.header__precio {
+  color: var(--dorado);
+  font-size: 44px;
+  font-weight: 900;
+}
+
+.coleccion {
+  padding: 54px 0 64px;
+}
+
+.coleccion h2 {
+  margin: 0 0 36px;
+  text-align: center;
+  font-size: 38px;
+}
+
+.catalogo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.guitarra {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.guitarra__imagen {
+  width: 100%;
+  height: auto;
+}
+
+.guitarra__nombre {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.guitarra__descripcion {
+  margin: 0 0 12px;
+  color: var(--gris-texto);
+  line-height: 1.45;
+}
+
+.guitarra__precio {
+  margin: 0 0 16px;
+  color: var(--dorado-oscuro);
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.guitarra__boton {
+  width: 100%;
+  border: 0;
+  padding: 13px 16px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  cursor: pointer;
+  color: var(--blanco);
+  background-color: var(--negro);
+  transition: background-color .2s ease;
+}
+
+.guitarra__boton:hover {
+  background-color: var(--dorado-oscuro);
+}
+
+.carrito-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  height: 100vh;
+  padding: 24px;
+  background-color: var(--blanco);
+  box-shadow: -18px 0 45px rgba(0, 0, 0, .2);
+  transform: translateX(105%);
+  transition: transform .25s ease;
+}
+
+.carrito-panel--visible {
+  transform: translateX(0);
+}
+
+.carrito-panel__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.carrito-panel__encabezado h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.carrito-panel__cerrar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--negro);
+  background-color: var(--gris);
+}
+
+.carrito-panel__lista {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 0;
+}
+
+.carrito-vacio {
+  margin: 0;
+  color: var(--gris-texto);
+  line-height: 1.5;
+}
+
+.carrito-producto {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.carrito-producto__imagen {
+  width: 76px;
+}
+
+.carrito-producto__nombre {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.carrito-producto__precio,
+.carrito-producto__subtotal {
+  margin: 0 0 8px;
+  color: var(--gris-texto);
+}
+
+.carrito-producto__acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carrito-producto__boton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--blanco);
+  background-color: var(--negro);
+}
+
+.carrito-producto__cantidad {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.carrito-panel__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 20px;
+}
+
+.carrito-panel__total strong {
+  color: var(--dorado-oscuro);
+  font-size: 26px;
+}
+
+.carrito-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: rgba(0, 0, 0, .45);
+}
+
+.footer {
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--blanco);
+  background-color: var(--negro);
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .catalogo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .catalogo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    min-height: 460px;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .55) 68%, rgba(0, 0, 0, .18) 100%),
+      url("../img/header.jpg") center center / cover no-repeat;
+  }
+
+  .header__barra {
+    padding-top: 22px;
+  }
+
+  .header__logo img {
+    width: 170px;
+  }
+
+  .header__contenido {
+    margin-top: 56px;
+  }
+
+  .header p {
+    font-size: 18px;
+  }
+
+  .guitarra {
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
+  }
+
+  .guitarra__nombre {
+    font-size: 24px;
+  }
+
+  .guitarra__precio {
+    font-size: 30px;
+  }
+}

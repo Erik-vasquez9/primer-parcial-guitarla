@@ -1,0 +1,13 @@
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Evidencias o documentos generados fuera del codigo fuente
+*.pdf
+*.doc
+*.docx
+
+# Logs y temporales locales
+*.log
+*.tmp
